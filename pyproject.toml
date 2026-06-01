@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-cost-framework"
+version = "0.1.0"
+description = "LLM 推理优化成本评价框架 (Research_Document + Presentation_Deck + Cost_Model + CPEI)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [
+    { name = "LLM Inference Cost Research" }
+]
+keywords = ["llm", "inference", "cost", "cpei", "mlperf", "gpu"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "python-pptx>=0.6.23",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pytest>=8",
+    "hypothesis>=6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "hypothesis>=6",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["llm_cost*"]
+exclude = ["tests*", "_archive*", "charts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"
